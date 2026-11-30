@@ -1,0 +1,31 @@
+<button class="btn btn-md btn-success" data-toggle="modal" data-target="#nuovoLaboratorio">
+	<i class="fa fa-plus"></i> Nuovo
+</button>
+
+<div id="nuovoLaboratorio" class=" modal fade" role="dialog">
+	<div class="modal-dialog modal-sm">
+		<div class="modal-content">
+			<form class="form">
+				<div class="modal-header text-center">
+					<h4 class="modal-title">Nuovo Laboratorio</h4>
+				</div>
+				<div class="modal-body text-left">
+					<p>Inserisci le informazioni richieste</p>
+					
+					<div class="form-group">
+						<label for="lab">Laboratorio: </label>
+						<input type="text" class="form-control" ng-model="nLaboratorio.laboratorio" id="lab">
+					</div>
+				</div>
+
+				<div class="modal-footer">
+					<div class="form-group">
+						<button ng-click="createLaboratorio()" data-dismiss="modal" class="btn btn-sm btn-rounded btn-success"><i class="fa fa-save"></i> Salva</button>
+
+						<button class="btn btn-sm btn-rounded btn-danger" data-dismiss="modal"><i class="fa fa-remove"></i> Annulla</button>
+					</div>
+				</div>
+			</form>
+		</div>
+	</div>
+</div>

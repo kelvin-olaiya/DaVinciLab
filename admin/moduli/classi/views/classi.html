@@ -1,0 +1,69 @@
+<div class="content content-boxed">
+	<div class="row">
+		<div class="col-sm-4">
+			<h2>Gestione classi</h2>
+		</div>
+
+		<div class="col-sm-8 text-right">
+			<div ng-include="'moduli/classi/views/modals/nuovaClasse.html'"></div>
+		</div>
+	</div>
+	<br>
+
+	<div class="row">
+		<div class="col-md-8">
+			<div class="table-responsive bg-white block-shadow" style="height: 450px; overflow: scroll">
+				<table class="table table-hover">
+					<thead>
+						<th>Classe</th>
+						<th>Indirizzo</th>
+						<th></th>
+					</thead>
+					<tbody>
+						<tr ng-repeat="classe in classi track by $index">
+							<td class="h3 text-info">{{classe.classe}}</td>
+							<td class="h3">{{classe.indirizzo}}</td>
+							<td class="text-right">
+								<div style="display: inline;" ng-include="'moduli/classi/views/modals/modificaClasse.html'"></div>
+								<button ng-click="deleteClasse(classe.IdClasse)" class="btn btn-rounded btn-sm btn-danger">
+									<i class="fa fa-remove"></i>
+								</button>
+							</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+		</div>
+		<div class="col-md-4">
+			<h3>Ricerca filtrata</h3>
+			<hr>
+			<form class="form">	
+				<div class="form-group">
+					<label>Selezionare l'annualità desiterata</label>
+					<select	type="dropdown" class="form-control" ng-model="sClasse.anno" id="materia">
+						<option value="" selected="true">Seleziona</option>
+						<option value="1">1° anno</option>
+						<option value="2">2° anno</option>
+						<option value="3">3° anno</option>
+						<option value="4">4° anno</option>
+						<option value="5">5° anno</option>
+					</select>
+				</div>
+
+				<div class="form-group">
+					<label>Selezionare il corso di studio</label>
+					<select	type="dropdown" class="form-control" ng-model="sClasse.idIndirizzo" id="materia">
+						<option value="" selected="true">Seleziona</option>
+						<option ng-repeat="indirizzo in indirizzi track by $index" value="{{indirizzo.IdIndirizzo}}">{{indirizzo.indirizzo}}</option>
+					</select>
+				</div>
+
+			
+				<div class="form-group">
+					<button ng-click="searchClass()" data-dismiss="modal" class="btn btn-lg btn-success"><i class="fa fa-search"></i> Cerca</button>
+				</div>
+			</form>
+		</div>
+	</div>
+
+</div>

@@ -1,0 +1,230 @@
+h3 {
+	font-weight: initial
+}
+
+.lg-table-text {
+    font-size: 25px;
+}
+
+.jumbotron {
+	background-color: #0083ff; /* Blue (notblue) */
+	color: #ffffff; /* white */
+	padding: 60px 25px;
+}
+.jumbotron h1 {
+    font-family: 'Indie Flower', cursive;
+    /*margin-bottom: 20px;*/
+}
+
+.bg-gray {
+	background-color: #f6f6f6; /* gray */
+}
+.table-bg {
+    background-color: #f9f9f9
+}
+
+.container-fluid {
+	padding: 30px 50px;
+}
+
+.logo {
+	color: #00bbff;
+	font-size: 200px;
+}
+.logo-medium {
+    color: #00bbff;
+	font-size: 110px;
+}
+.logo-small {
+	color: #00bbff;
+	font-size: 50px;
+    display: inline-block;
+}
+
+@media screen and (max-width: 768px) {
+	.col-sm-4 {
+		text-align: center;
+		margin: 25px 0;
+	}
+}
+
+#navbar {
+    box-shadow: 0 2px 5px 0 rgba(0,0,0,0.16), 0 2px 10px 0 rgba(0,0,0,0.12);
+}
+
+.navbar {
+    margin-bottom: 0;
+    background-color: #00bbff;
+    z-index: 9999;
+    border: 0;
+    font-size: 12px !important;
+    line-height: 1.42857143 !important;
+    letter-spacing: 4px;
+    border-radius: 0;
+}
+
+.navbar li a, .navbar .navbar-brand {
+    color: #fff !important;
+}
+
+.navbar-nav li a:hover, .navbar-nav li.active a {
+    color: #00bbff !important;
+    background-color: #fff !important;
+}
+
+.navbar-default .navbar-toggle {
+    border-color: transparent;
+    color: #fff !important;
+}
+
+.dropdown-menu {
+    background-color: #4f5059;
+}
+
+footer .glyphicon {
+    font-size: 20px;
+    margin-bottom: 20px;
+    color: #ffffff;
+}
+
+footer {
+	/*background-color: #0094ff;*/
+    background-color: #4f5059;
+    color: #ffffff;
+    /*font-family: 'Josefin Sans', sans-serif;*/
+    font-family: 'Vollkorn', serif;
+}
+
+.slideanim {visibility:hidden;}
+.slide {
+    /* The name of the animation */
+    animation-name: slide;
+    -webkit-animation-name: slide;
+    /* The duration of the animation */
+    animation-duration: 1s;
+    -webkit-animation-duration: 1s;
+    /* Make the element visible */
+    visibility: visible;
+}
+
+/* Go from 0% to 100% opacity (see-through) and specify the percentage from when to slide in the element along the Y-axis */
+@keyframes slide {
+    0% {
+        opacity: 0;
+        transform: translateY(70%);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0%);
+    }
+}
+@-webkit-keyframes slide {
+    0% {
+        opacity: 0;
+        -webkit-transform: translateY(70%);
+    }
+    100% {
+        opacity: 1;
+        -webkit-transform: translateY(0%);
+    }
+}
+.elencoCol {
+    display: table-cell;
+}
+
+.table > tbody > tr > td{
+    vertical-align: middle;
+}
+
+.center {
+    margin: auto;
+    width: 50%;
+    padding: 10px;
+}
+
+.padding-left {
+    padding-left: 25px;
+}
+
+/*@keyframes scaleUp {
+    from    { opacity: 0.3; -webkit-transform: scale(0.8); }
+}
+
+@keyframes slideInRight {
+    from    { transform:translateX(100%); }
+    to      { transform: translateX(0); }
+}
+
+@keyframes slideOutLeft {
+    to      { transform: translateX(-100%); }
+}
+
+.ng-enter           { animation: slideInRight 0.5s both ease-in; z-index: 8888; }
+.ng-leave           { animation: slideOutLeft 0.5s both ease-in; z-index: 9999; }*/
+
+.card {
+    box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2);
+    transition: 0.3s;
+    border-width: 1px;
+    padding: 15px;
+    border-radius: 5px; /* 5px rounded corners */
+}
+
+.selected-card {
+    background-color: #e6e8ed; 
+}
+
+/* Add rounded corners to the top left and the top right corner of the image */
+img {
+    border-radius: 5px 5px 0 0;
+    height: 300px;
+}
+
+/* On mouse-over, add a deeper shadow */
+.card:hover {
+    box-shadow: 0 8px 16px 0 rgba(0,0,0,0.2);
+}
+
+/* Add some padding inside the card container */
+.container {
+    padding: 2px 16px;
+}
+
+.block-shadow {
+box-shadow: 5px 5px 10px 2px #333333;
+-webkit-box-shadow: 5px 5px 10px 2px #333333;
+-moz-box-shadow: 5px 5px 10px 2px #333333;
+}
+
+.block-no-padding {
+    padding: 0px;
+}
+.block-admin-dashoboardL {
+    height: 250px;
+    overflow: scroll;
+}
+
+hr {
+	border-width: 1px;
+}
+
+.modal {
+    /*top: 60px;*/
+}
+
+.modal-content {
+    border-radius: 5px;
+}
+
+.modal-open {
+    padding-right: 0 !important;
+}
+
+html, body {
+  padding: 0;
+  margin: 0;
+}
+
+body {
+  overflow-x: hidden !important;
+}

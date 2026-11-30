@@ -1,0 +1,79 @@
+<div class="jumbotron text-center">
+	<h1>{{user.cognome}} {{user.nome}}</h1>
+	<p style="margin-bottom: 10px;">Pagina personale</p>
+</div>
+
+<div class="container">
+	<div class="alert alert-danger">
+		<p>
+			<strong>Attenzione!</strong> Il modulo per l'invio delle segnalazioni non è attualmente attivo<br>
+			Per segnalare qualsiasi tipo di problema, puoi inviare un'email all'indirizzo 
+			<strong>kelvin.olaiya15@gmail.com</strong> o recarti in <strong>5BS</strong> cercando 
+			<strong>Kelvin Olaiya</strong>
+		</p>
+	</div>
+	<div class="row">
+		<div class="col-md-9">
+			<h3>Prossime lezioni da affrontare</h3>
+
+			<table class="table vertical-centered">
+				<thead>
+					<th>Giorno</th>
+					<th>Ora</th>
+					<th>Laboratorio</th>
+					<th>Classe</th>
+					<th></th>
+				</thead>
+				<tbody>
+					<tr ng-repeat="lr in lezioniR track by $index">
+						<td>Questo {{giorni[lr.giorno]}}</td>
+						<td>{{lr.ora}}</td>
+						<td>{{lr.laboratorio}}</td>
+						<td>{{lr.classe}}</td>
+						<td></td>
+					</tr>
+					<tr ng-repeat="lp in lezioniP track by $index">
+						<td>{{lp.giorno.split('-').reverse().join('/')}}</td>
+						<td>{{lp.ora}}</td>
+						<td>{{lp.laboratorio}}</td>
+						<td>{{lp.classe}}</td>
+						<td><button class="btn-sm btn btn-rounded btn-danger pull-right" ng-click="deleteLezione(lp.IdLezione)"> <span class="glyphicon glyphicon-remove"></td>
+					</tr>
+				</tbody>
+			</table>
+			<div class="h3 push-15" ng-show="lezioniP.length + lezioniR.length == 0">Non hai prenotato nessun laboratorio</div>
+		</div>
+		<div class="col-md-3">
+			<div class="block block-rounded block-shadow">
+				<div class="block-header bg-info">
+					<h3 class="block-title">Segnala un problema</h3>
+				</div>
+				<div class="block-content" style="max-height: 450px; overflow: scroll;">
+					<form class="js-validation-register form-horizontal push-50-t push-50 ng-pristine"   novalidate>
+						<div class="form-group">
+							<div class="col-xs-12">
+								<div class="form-material form-material-info">
+									<label for="docEmail">Email</label>
+									<input name="docEmail" class="form-control" type="email" ng-model="segnalazione.email">
+								</div>
+							</div>
+						</div>
+						<div class="form-group">
+							<div class="col-xs-12">
+								<div class="form-material form-material-info">
+									<label for="docProblem">Il tuo problema</label>
+									<textarea name="docProblem" class="form-control" rows="5" ng-model="segnalazione.problema"></textarea>
+								</div>
+							</div>
+						</div>
+						<div class="form-group">
+							<div class="col-xs-12">
+								<button class="btn btn-info btn-md btn-rounded btn-block" ng-click="inviaSegnalazione()">Invia</button>
+							</div>
+						</div>
+					</form>
+				</div>
+			</div>
+		</div>	
+	</div>
+</div>

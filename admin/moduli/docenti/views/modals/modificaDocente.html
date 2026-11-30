@@ -1,0 +1,83 @@
+<button class="btn btn-primary btn-rounded btn-md" ng-click="editDocente($index)" data-toggle="modal" data-target="#modificaDocente"><i class="fa fa-edit"></i></button>
+
+<!-- <div id="modificaDocente" class="modal fade" role="dialog">
+	<div class="modal-dialog modal-sm">
+		<div class="modal-content">
+			
+		</div>
+	</div>
+</div> -->
+
+
+
+
+<div class="modal fade ng-scope" id="modificaDocente" tabindex="-1" role="dialog" aria-hidden="true">
+	<div class="modal-sm modal-dialog modal-dialog-middle">
+		<div class="modal-content">
+			<div class="block block-themed block-transparent">
+				<div class="block-header bg-primary-dark">
+					<ul class="block-options">
+						<li>
+							<button data-dismiss="modal" type="button"><i class="si si-close"></i></button>
+						</li>
+					</ul>
+					<h3 class="block-title">Modifica {{mDocente.docente}}</h3>
+				</div>
+				<div class="block-content">
+					<form class="js-validation-register form-horizontal push-50-t push-50 ng-pristine">					
+						<div class="form-group">
+							<div class="col-xs-12">
+								<div class="form-material form-material-info">
+									<label for="nome">Nome: </label>
+									<input type="text" class="form-control" ng-model="mDocente.nome" id="nome">
+								</div>
+							</div>
+						</div>
+
+						<div class="form-group">
+							<div class="col-xs-12">
+								<div class="form-material form-material-info">
+									<label for="cognome">Cognome: </label>
+									<input type="text" class="form-control" ng-model="mDocente.cognome" id="cognome">
+								</div>
+							</div>
+						</div>
+
+						<div class="form-group">
+							<div class="col-xs-12">
+								<div class="form-material form-material-info">
+									<label for="materia">Materia: </label>
+									<select type="dropdown" class="form-control" ng-model="mDocente.idMateria" id="materia">
+										<option value="" selected="true">Seleziona</option>
+										<option ng-repeat="materia in materie track by $index" value="{{materia.IdMateria}}">{{materia.materia}}</option>
+									</select>
+								</div>
+							</div>
+						</div>
+
+						<div class="form-group">
+							<div class="col-xs-12">
+								<div class="form-material form-material-info">
+									<label for="username">Username: </label>
+									<input type="text" class="form-control" ng-model="mDocente.username" id="nome">
+								</div>
+							</div>
+						</div>
+					
+						<div class="form-group">
+							<button ng-click="updateDocente()" data-dismiss="modal" class="btn btn-sm btn-rounded btn-success"><i class="fa fa-save"></i> Salva</button>
+
+							<button class="btn btn-sm btn-rounded btn-danger" data-dismiss="modal"><i class="fa fa-remove"></i> Annulla</button>
+						</div>
+					</form>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+
+
+
+
+

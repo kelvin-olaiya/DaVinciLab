@@ -1,0 +1,66 @@
+<button class="btn btn-md btn-success" data-toggle="modal" data-target="#nuovaClasse">
+	<i class="fa fa-plus"></i> Nuovo
+</button>
+
+
+<div class="modal fade ng-scope" id="nuovaClasse" tabindex="-1" role="dialog" aria-hidden="true">
+	<div class="modal-md modal-dialog modal-dialog-middle">
+		<div class="modal-content">
+			<div class="block block-themed block-transparent">
+				<div class="block-header bg-primary-dark">
+					<ul class="block-options">
+						<li>
+							<button data-dismiss="modal" type="button"><i class="si si-close"></i></button>
+						</li>
+					</ul>
+					<h3 class="block-title">Nuova classe</h3>
+				</div>
+				<div class="block-content">
+					<form class="js-validation-register form-horizontal push-50-t push-50 ng-pristine">					
+						<div class="form-group">
+							<div class="col-xs-6">
+								<div class="form-material form-material-info">
+									<label>Selezionare l'annualità</label>
+									<select	type="dropdown" class="form-control" ng-model="nClasse.anno" id="materia">
+										<option value="" selected="true">Seleziona</option>
+										<option value="1">1° anno</option>
+										<option value="2">2° anno</option>
+										<option value="3">3° anno</option>
+										<option value="4">4° anno</option>
+										<option value="5">5° anno</option>
+									</select>
+								</div>
+							</div>
+
+							<div class="col-xs-6">
+								<div class="form-material form-material-info">
+									<label>Selezionare il corso di studi</label>
+									<select	type="dropdown" class="form-control" ng-model="nClasse.idIndirizzo" id="materia">
+										<option value="" selected="true">Seleziona</option>
+										<option ng-repeat="indirizzo in indirizzi track by $index" value="{{indirizzo.IdIndirizzo}}">{{indirizzo.indirizzo}}</option>
+									</select>
+								</div>
+							</div>
+						</div>
+
+
+						<div class="form-group">
+							<div class="col-xs-3">
+								<div class="form-material form-material-info">
+									<label for="nome">Nome classe: </label>
+									<input type="text" class="form-control" ng-model="nClasse.classe" id="nome">
+								</div>
+							</div>
+						</div>
+					
+						<div class="form-group">
+							<button ng-click="createClasse()" data-dismiss="modal" class="btn btn-sm btn-rounded btn-success"><i class="fa fa-save"></i> Salva</button>
+
+							<button class="btn btn-sm btn-rounded btn-danger" data-dismiss="modal"><i class="fa fa-remove"></i> Annulla</button>
+						</div>
+					</form>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>

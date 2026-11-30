@@ -1,0 +1,40 @@
+<div class="jumbotron text-center">
+	<h1>Dati anagrafici</h1>
+</div>
+
+<div class="container">
+	<form class="form">	
+		<div class="row">
+			<div class="col-sm-4">
+				<div class="form-group">
+    				<label for="nome">Nome:</label>
+    				<input type="text" class="form-control" id="nome" ng-model="dati.nome" readonly="true">
+  				</div>
+
+  				<div class="form-group">
+    				<label for="cognome">Cognome:</label>
+    				<input type="text" class="form-control" id="cognome" ng-model="dati.cognome" readonly="true">
+  				</div>
+  				<div class="form-group">
+    				<label for="email">Indirizzo e-mail:</label>
+    				<input type="email" class="form-control" ng-model="dati.email" id="email">
+  				</div>
+			</div>
+			<div class="col-sm-4">
+				<div class="form-group">
+    				<label for="username">Username:</label>
+    				<input type="username" class="form-control" ng-model="dati.username" id="username" readonly="true">
+  				</div>
+  				<div class="form-group">
+    				<label for="materia">Materia:</label>
+    				<input type="text" class="form-control" ng-model="dati.materia" id="materia" readonly="true">
+  				</div>
+			</div>
+			<div class="col-sm-4">
+				
+			</div>
+		</div>
+			
+			<button type="submit" class="btn btn-success" ng-click="updateDati()">Salva</button>
+	</form>
+</div>

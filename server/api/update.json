@@ -1,0 +1,1 @@
+{"update_id":999597243,"message":{"message_id":439,"from":{"id":103788282,"is_bot":false,"first_name":"Kelvin","last_name":"K","username":"keldollaro1","language_code":"it"},"chat":{"id":103788282,"first_name":"Kelvin","last_name":"K","username":"keldollaro1","type":"private"},"date":1537724842,"text":"\/notifiche","entities":[{"offset":0,"length":10,"type":"bot_command"}]}}

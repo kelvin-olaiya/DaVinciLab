@@ -1,0 +1,89 @@
+<div class="jumbotron text-center">
+	<h1>{{nomeLab}}</h1>
+</div>
+<div class="container-fluid">
+	<h4><a href="#/labs"><span class="glyphicon glyphicon-chevron-left"></span> Torna all'elenco dei laboratori</a></h4><br>
+	<div class="block">
+		<div class="block-header bg-primary text-center">
+			<ul class="block-options pull-right">
+				<button class="btn btn-rounded btn-md btn-default" ng-click="settimanaScorsa()" ng-disabled="!canSettimanaScorsa()">
+					<span class="glyphicon glyphicon-chevron-left"></span>
+				</button>
+
+				<button class="btn btn-rounded btn-md btn-default" ng-click="questaSettimana()">
+					<i class="fa fa-undo"></i>
+				</button>
+
+				<button class="btn btn-rounded btn-md btn-default" ng-click="settimanaProssima()" ng-disabled="!canSettimanaProssima()">
+					<span class="glyphicon glyphicon-chevron-right"></span>
+				</button>
+			</ul>
+			<h3 class="block-title">Dal {{giorni[0].giorno}} al {{giorni[5].giorno}}</h3>
+		</div>
+		<div class="block-content">
+			<div class="table-responsive">
+				<table class="table vertical-centered">
+					<thead class="table-bg">
+						<th class="text-right">Ora</th>
+						<th ng-repeat="giorno in giorni track by $index" class="text-center" ng-class="{'bg-primary': oggi(giorno.perDB)}">
+							{{giorno.testo}}<br>{{giorno.giorno}}
+						</th>
+					</thead>
+					<tbody>
+						<tr ng-repeat="o in ore track by $index">
+							<td class="text-right table-bg"><h4>{{o}}</h4></td>
+							<td ng-repeat="g in giorni track by $index" class="text-center">
+								<!-- festa -->
+									<div ng-if="festa(g.perDB)">
+										<h3 class="text-success">{{pfesta[o]}}</h3>
+									</div>
+								<!-- **************** -->
+
+
+								<!-- lezioni regolari -->
+									<div ng-if="mostraLezioneRegolare(g.perReg, o) && !festa(g.perDB) && !lezioneCeduta(g.perDB, o)">
+										<h3 class="text-warning">{{lezioniRegolari[g.perReg][o].classe}}</h3>
+										<strong>{{lezioniRegolari[g.perReg][o].docente}}</strong>
+										<p class="text-muted">{{lezioniRegolari[g.perReg][o].materia}}</p>
+										<button class="btn btn-sm btn-warning btn-rounded" ng-if="prenotabile(g.perDB, o) && !mostraLezionePrenotata(g.perDB, o) && lezioniRegolari[g.perReg][o].idDocente == idDocente" ng-click="liberaLezioneRegolare(lezioniRegolari[g.perReg][o].IdLezioneRegolare, g.perDB)">libera</button>
+									</div>
+								<!-- **************** -->
+								
+								<!-- lezioni cedute -->
+									<div ng-if="mostraLezioneRegolare(g.perReg, o) && !festa(g.perDB) && lezioneCeduta(g.perDB, o) && !mostraLezionePrenotata(g.perDB, o) && prenotabile(g.perDB, o) && lezioniRegolari[g.perReg][o].idDocente == idDocente">
+										<button class="btn btn-info btn-rounded btn-sm" ng-click="riprendiLezioneRegolare(lezioniCedute[g.perDB][o].id)">riprendi</button>
+									</div>
+								<!-- **************** -->
+
+								<!-- lezioni prenotate -->
+									<div ng-if="(!mostraLezioneRegolare(g.perReg, o) || lezioneCeduta(g.perDB, o)) && mostraLezionePrenotata(g.perDB, o) && !festa(g.perDB) ">
+										<h3 class="text-danger">{{lezioniPrenotate[g.perDB][o].classe}}</h3>
+										<strong>{{lezioniPrenotate[g.perDB][o].docente}}</strong>
+										<p class="text-muted">{{lezioniPrenotate[g.perDB][o].materia}}</p>
+
+										<div ng-if="lezioniPrenotate[g.perDB][o].idDocente == idDocente && prenotabile(g.perDB, o)">
+											<button ng-click="modificaLezione(lezioniPrenotate[g.perDB][o].IdLezione)" class="btn btn-rounded btn-info"><i class="fa fa-pencil"></i></button>
+
+											<button ng-click="cancellaLezione(lezioniPrenotate[g.perDB][o].IdLezione)" class="btn btn-rounded btn-danger"><i class="fa fa-remove"></i></button>
+										</div>
+									</div>
+								<!-- ***************** -->
+
+								<!-- prenotazione -->
+									<div ng-if="(!mostraLezioneRegolare(g.perReg,o) && !mostraLezionePrenotata(g.perDB,o) && utenteLoggato() && prenotabile(g.perDB, o) && !festa(g.perDB)) || (lezioneCeduta(g.perDB,o) && !mostraLezionePrenotata(g.perDB, o) && prenotabile(g.perDB, o) && lezioniRegolari[g.perReg][o].idDocente != idDocente && utenteLoggato())">
+										<button ng-click="prenotaLezione(g.perDB, o)" class="btn btn-rounded btn-primary"><i class="fa fa-edit"></i></button>
+									</div>
+									<div ng-if="!mostraLezioneRegolare(g.perReg,o) && !mostraLezionePrenotata(g.perDB,o) && prenotabile(g.perDB,o) && !utenteLoggato() && !festa(g.perDB) || (lezioneCeduta(g.perDB,o) && !mostraLezionePrenotata(g.perDB, o) && prenotabile(g.perDB, o) && !utenteLoggato())">
+										<h4 class="text-info">Libero</h4>
+									</div>
+
+									<div ng-if="(!mostraLezioneRegolare(g.perReg,o) && !mostraLezionePrenotata(g.perDB,o) && !prenotabile(g.perDB, o) && !festa(g.perDB)) || (lezioneCeduta(g.perDB,o) && !mostraLezionePrenotata(g.perDB, o) && !prenotabile(g.perDB, o))"><h4 class="text-info">---</h4></div>
+								<!-- ************* -->
+							</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+		</div>
+	</div>
+</div>

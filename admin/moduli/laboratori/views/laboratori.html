@@ -1,0 +1,35 @@
+<div class="content content-boxed">
+	<div class="row">
+		<div class="col-sm-4">
+			<h2>Elenco Laboratori</h2>
+		</div>
+		<div class="col-sm-8 text-right">
+			<div style="display: inline;" ng-include="'moduli/laboratori/views/modals/nuovoLaboratorio.html'" ></div>
+		</div>
+	</div>
+	<br>
+	<div class="row">
+		<div class="col-sm-8 col-sm-offset-2">
+			<div class="table-responsive bg-white block-shadow" style="height: 450px; overflow: scroll">
+				<table class="table table-hover">
+					<thead>
+						<th>Laboratorio</th>
+						<th></th>
+					</thead>
+					<tbody>
+						<tr ng-repeat="lab in laboratori track by $index">
+							<td class="lg-table-text">{{lab.laboratorio}}</td>
+							<td class="text-right">
+								<div style="display: inline;" ng-include="'moduli/laboratori/views/modals/modificaLaboratorio.html'" ></div>
+								<button ng-click="deleteLaboratorio(lab.IdLaboratorio)" class="btn btn-sm btn-rounded btn-danger">
+									<i class="fa fa-remove"></i>
+								</button>
+							</td>
+						</tr>
+					</tbody>
+				</table>
+				<div ng-show="laboratori.length == 0" class="h3 push-15-r">Nessun laboratorio presente</div>
+			</div>
+		</div>
+	</div>
+</div>

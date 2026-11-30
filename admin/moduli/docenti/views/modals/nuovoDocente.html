@@ -1,0 +1,47 @@
+<button class="btn btn-md btn-success" data-toggle="modal" data-target="#nuovoDocente"><i class="fa fa-plus"></i> Nuovo Docente</button>
+
+<div id="nuovoDocente" class=" modal fade" role="dialog">
+	<div class="modal-dialog modal-sm">
+		<div class="modal-content">
+			<form class="form">
+				<div class="modal-header text-center">
+					<h4 class="modal-title">Nuovo Docente</h4>
+				</div>
+				<div class="modal-body text-left">
+					<p>Inserisci le informazioni richieste</p>
+					
+					<div class="form-group">
+						<label for="nome">Nome: </label>
+						<input type="text" class="form-control" ng-model="nDocente.nome" id="nome">
+					</div>
+
+					<div class="form-group">
+						<label for="cognome">Cognome: </label>
+						<input type="text" class="form-control" ng-model="nDocente.cognome" id="nome">
+					</div>
+
+					<div class="form-group">
+						<label for="materia">Materia: </label>
+						<select type="dropdown" class="form-control" ng-model="nDocente.idMateria" id="materia">
+							<option value="" selected="true">Seleziona</option>
+							<option ng-repeat="materia in materie track by $index" ng-value="materia.IdMateria">{{materia.materia}}</option>
+						</select>
+					</div>
+				</div>
+
+				<div class="modal-footer">
+					<div class="form-group">
+						<button ng-click="createDocente()" data-dismiss="modal" class="btn btn-sm btn-rounded btn-success"><i class="fa fa-save"></i> Salva</button>
+
+						<button class="btn btn-sm btn-rounded btn-danger" data-dismiss="modal"><i class="fa fa-remove"></i> Annulla</button>
+					</div>
+				</div>
+			</form>
+		</div>
+	</div>
+</div>
+
+
+
+
+

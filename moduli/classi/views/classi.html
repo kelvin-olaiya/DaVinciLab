@@ -1,0 +1,93 @@
+<div class="jumbotron text-center">
+
+	<h1>Classi</h1>
+
+</div>
+
+
+
+<div class="container-fluid">
+
+	<div class="row">
+		<div class="col-sm-3">
+			<form>
+				<div class="form-group">
+					<label for="indirizzo">Indirizzo di Studi</label>
+					<select type="dropdown" class="form-control" ng-change="resetClassi()" ng-model="ricerca.indirizzo">
+						<option value="" selected="true">Seleziona</option>
+						<option ng-repeat="indirizzo in indirizziDiStudio track by $index" value="{{indirizzo.IdIndirizzo}}">{{indirizzo.indirizzo}}</option>
+					</select>
+				</div>
+
+				<div class="form-group" ng-show="ricerca.indirizzo > 0">
+					<label for="Anno">Annualita</label>
+					<select type="dropdown" class="form-control" ng-model="ricerca.anno" ng-change="resetClassi()">
+						<option value="" selected="true">Seleziona</option>
+						<option ng-repeat="anno in anniDiStudio track by $index" value="{{anno}}">{{anno}}</option>
+					</select>
+				</div>
+
+				<div class="form-group" ng-show="ricerca.anno > 0 && ricerca.indirizzo > 0">
+					<button ng-click="getClassi()" class="btn btn-md btn-rounded btn-info">Cerca <i class="fa fa-search"></i></button>
+				</div>
+			</form>
+			<hr>
+			<button style="margin: 5px;" ng-click="getLezioni(classe.IdClasse)" class="btn btn-rounded btn-warning btn-md" ng-repeat="classe in classi track by $index">{{classe.classe}}</button>
+		</div>
+		<div class="col-sm-9" ng-show="lezioniR.length != 0 || lezioniP.length != 0">
+			<div class="table-responsive">
+				<table class="table vertical-centered">
+
+					<thead>
+						<th></th>
+						<th>Giorno</th>
+
+						<th>Ora</th>
+
+						<th>Docente</th>
+
+						<th>Laboratorio</th>
+
+					</thead>
+
+					<tbody>
+
+						<tr ng-repeat="reg in lezioniR track by $index">
+							<td>{{reg.classe}}</td>
+							<td><strong>Ogni {{giorni[reg.giorno]}}</strong></td>
+
+							<td><strong>{{reg.ora}}</strong></td>
+
+							<td>{{reg.docente}}</td>
+
+							<td>{{reg.laboratorio}}</td>
+
+						</tr>
+
+
+
+						<tr ng-repeat="pre in lezioniP track by $index">
+							<td>{{pre.classe}}</td>
+							<td><strong>{{pre.giorno.split('-').reverse().join('/')}}</strong></td>
+
+							<td><strong>{{pre.ora}}</strong></td>
+
+							<td>{{pre.docente}}</td>
+
+							<td>{{pre.laboratorio}}</td>
+
+						</tr>
+
+
+
+						<tr></tr>
+
+					</tbody>
+				</table>
+			</div>
+		</div>
+		<div class="col-sm-9 text-center vertical-center" ng-show="!(lezioniR.length != 0 || lezioniP.length != 0)">
+			<h3>Nulla da mostrare...<br>Seleziona una classe</h3>
+		</div>
+	</div>
+</div>

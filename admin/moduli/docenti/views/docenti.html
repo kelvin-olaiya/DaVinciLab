@@ -1,0 +1,81 @@
+<div class="content content-boxed">
+	<div class="row">
+		<div class="col-sm-4">
+			<h2>Elenco docenti</h2>
+		</div>
+		<div class="col-sm-8 text-right">
+			<div ng-include="'moduli/docenti/views/modals/nuovoDocente.html'"></div>
+		</div>
+	</div>
+	<br>
+	<div class="row">
+		<div class="col-sm-3">
+			<div class="block">
+				<div class="block-header">
+					<ul class="block-options">
+						<li><button class="btn btn-md btn-danger" ng-click="resetSearch()">Reset</button></li>
+					</ul>
+					<h4 class="block-title">Ricerca docente</h4>
+				</div>
+				<div class="block-content">
+					<p>Riempi uno o piu filtri per effettuare una ricerca</p>
+					<form class="form">
+						<div class="form-group">
+							<label class="sr-only" for="searchSurname">Cognome</label>
+							<input type="text" name="searchSurname" class="form-control" placeholder="Cognome" ng-model="search.cognome">
+						</div>
+						
+						<div class="form-group">
+							<label class="sr-only" for="searchName">Nome</label>
+							<input type="text" name="searchName" class="form-control" placeholder="Nome" ng-model="search.nome">
+						</div>
+						
+						<div class="form-group">
+							<label class="sr-only" for="searchUsername">Username</label>
+							<input type="text" name="searchUsername" class="form-control" placeholder="Username" ng-model="search.username">
+						</div>
+						
+						<div class="form-group">
+							<label class="sr-only" for="searchSubject">Materia</label>
+							<select type="dropdown" name="seachSubject" class="form-control" ng-model="search.idMateria">
+								<option value="" selected>Seleziona</option>
+								<option ng-repeat="mat in materie track by $index" value="{{mat.IdMateria}}">{{mat.materia}}</option>
+							</select>
+						</div>
+						
+						<div class="form-group">
+							<button class="btn btn-default btn-md btn-rounded" ng-click="searchDocenti()"><i class="fa fa-search"></i> Ricerca</button>
+						</div>
+					</form>
+					<br>
+				</div>
+			</div>
+		</div>
+		<div class="col-sm-9">
+			<div class="table-responsive bg-white block-shadow" style="height: 450px; overflow: scroll">
+				<table class="table">
+					<thead>
+						<tr>
+							<th>Docente</th>
+							<th>Username</th>
+							<th>Materia</th>
+							<th></th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr ng-repeat="doc in docenti track by $index" ng-class="{'info':docenti[$index].selected}" style="font-size: 18px;">
+							<td>{{doc.docente}}</td>
+							<td>{{doc.username}}</td>
+							<td>{{doc.materia}}</td>
+							<td class="text-right">
+								<div style="display: inline;" ng-include="'moduli/docenti/views/modals/modificaDocente.html'"></div>
+								<button class="btn btn-danger btn-rounded btn-md " ng-click="deleteDoc(doc.IdDocente)"><i class="fa fa-remove"></i></button>
+							</td>
+						</tr>
+					</tbody>
+				</table>
+				<div ng-show="!docenti.length != 0" class="push-15 text-center h3">Nessun docente</div>
+			</div>
+		</div>
+	</div>
+</div>

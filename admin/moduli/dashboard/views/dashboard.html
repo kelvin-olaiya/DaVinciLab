@@ -1,0 +1,123 @@
+<div class="content content-boxed">
+	<div class="bg-primary img-rounded overflow-hidden push" >
+		<div class="bg-black-op">
+			<div class="content">
+				<div class="block block-transparent block-themed text-center">
+					<div class="block-content">
+						<h1 class="h1 font-w700 text-white animated fadeInDown push-5">Dashboard</h1>
+						<h2 class="h4 font-w400 text-white animated fadeInUp">Benvenuto {{admin.nome}} {{admin.cognome}}</h2>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="row text-uppercase">
+		<div class="col-xs-6 col-sm-3">
+			<div class="block block-rounded">
+				<div class="block-content block-content-full">
+					<div class="text-muted">
+						<small><i class="si si-calendar"></i> Oggi</small>
+					</div>
+					<div class="font-s12 font-w700">Lezioni Prenotate</div>
+					<a class="h2 font-w300 text-primary" href="bd_dashboard.php">{{numLezP}}</a>
+				</div>
+			</div>
+		</div>
+		
+		<div class="col-xs-6 col-sm-3">
+			<div class="block block-rounded">
+				<div class="block-content block-content-full">
+					<div class="text-muted">
+						<small><i class="si si-calendar"></i> Oggi</small>
+					</div>
+					<div class="font-s12 font-w700">Lezioni Regolari</div>
+					<a class="h2 font-w300 text-primary" href="#/lezioni/regolari">{{numLezR}}</a>
+				</div>
+			</div>
+		</div>
+		
+		<div class="col-xs-6 col-sm-3">
+			<div class="block block-rounded">
+				<div class="block-content block-content-full">
+					<div class="text-muted">
+						<small><i class="si si-calendar"></i> Docenti</small>
+					</div>
+					<div class="font-s12 font-w700">DOCENTI NEL SISTEMA</div>
+					<a class="h2 font-w300 text-primary" href="#/doc">{{numDoc}}</a>
+				</div>
+			</div>
+		</div>
+		
+		<div class="col-xs-6 col-sm-3">
+			<div class="block block-rounded">
+				<div class="block-content block-content-full">
+					<div class="text-muted">
+						<small><i class="si si-calendar"></i> Classi</small>
+					</div>
+					<div class="font-s12 font-w700">Classi nel sistema</div>
+					<a class="h2 font-w300 text-primary" href="#/classi">{{numClassi}}</a>
+				</div>
+			</div>
+		</div>
+	</div>
+	
+	<div class="row">
+		<div class="col-md-6">
+			<div class="block block-rounded">
+				<div class="block-header bg-primary">
+					<h3 class="block-title">Lezioni ora corrente</h3>
+				</div>
+				<div class="block-content block-no-padding block-admin-dashoboardL">
+					<ul class="list-group">
+					  <li class="list-group-item" ng-repeat="lez in lezioniAdesso['regolari'] track by $index">
+						  <div>
+							  <strong>{{lez.docente}}</strong>
+						  </div>
+						  <div>
+							  <strong class="text-info h3">{{lez.classe}}</strong> <strong class="h4">{{lez.laboratorio}}</strong> 
+						  </div>
+					  </li>
+					  <li class="list-group-item" ng-repeat="lez in lezioniAdesso['prenotate'] track by $index">
+						  <div>
+							  <strong>{{lez.docente}}</strong>
+						  </div>
+						  <div>
+							  <strong class="text-success h3">{{lez.classe}}</strong> <strong class="h4">{{lez.laboratorio}}</strong> 
+						  </div>
+					  </li>
+					</ul>
+					<div ng-show="lezioniAdesso['prenotate'].length == 0 && lezioniAdesso['regolari'].length == 0" class="push-15 text-center h3">Nessuna lezione</div>
+				</div>
+			</div>
+		</div>
+		<div class="col-md-6">
+			<div class="block block-rounded">
+				<div class="block-header bg-info">
+					<h3 class="block-title">Lezioni ora successiva</h3>
+				</div>
+				<div class="block-content block-no-padding block-admin-dashoboardL">
+					<ul class="list-group">
+					  <li class="list-group-item" ng-repeat="lez in lezioniDopo['regolari'] track by $index">
+						  <div>
+							  <strong>{{lez.docente}}</strong>
+						  </div>
+						  <div>
+							  <strong class="text-info h3">{{lez.classe}}</strong> <strong class="h4">{{lez.laboratorio}}</strong> 
+						  </div>
+					  </li>
+					  <li class="list-group-item" ng-repeat="lez in lezioniDopo['prenotate'] track by $index">
+						  <div>
+							  <strong>{{lez.docente}}</strong>
+						  </div>
+						  <div>
+							  <strong class="text-success h3">{{lez.classe}}</strong> <strong class="h4">{{lez.laboratorio}}</strong> 
+						  </div>
+					  </li>
+					</ul>
+					<div ng-show="lezioniDopo['prenotate'].length == 0 && lezioniDopo['regolari'].length == 0" class="push-15 text-center h3">Nessuna lezione</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>

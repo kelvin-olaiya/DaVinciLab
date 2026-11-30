@@ -1,0 +1,51 @@
+<div class="jumbotron text-center">
+	<h1>Login</h1>
+</div>
+<div class="container-fluid">
+	<div class="row">
+		<div class="col-sm-offset-4 col-sm-4">
+			<div class="block">
+				<div class="block-header bg-info">
+					<h3 class="block-title">Credenziali</h3>
+					<ul class="block-options">
+						<li ng-show="process" class="block-option"><i class="fa fa-2x fa-circle-o-notch fa-spin"></i></li>
+						<li ng-show="badLog" class="block-option"><i class="fa fa-2x fa-remove"></i></li>
+					</ul>
+				</div>
+				<div class="block-content">
+					<div ng-show="badCred" class="alert alert-danger">
+						<strong>Errore!</strong> Verifica che le credenziali siano corrette 
+					</div>
+					<div ng-show="good" class="alert alert-success">
+						<strong>Complimenti!</strong> Le credenziali sono state correttamente verificate 
+					</div>
+					<form name="formDomanda" class="js-validation-register form-horizontal push-50-t push-50 ng-pristine"   novalidate>
+						<div class="form-group">
+							<div class="col-sm-12">
+								<div class="form-material">
+									<label>Username</label>
+									<input type="text" name="user" class="form-control" ng-model="user.username">
+								</div>
+							</div>
+						</div>						
+						<div class="form-group">
+							<div class="col-sm-12">
+								<div class="form-material">
+									<label>Password</label>
+									<input type="password" name="user" class="form-control" ng-model="user.password">
+								</div>
+							</div>
+						</div>
+						<div class="form-group">
+							<div class="col-sm-12">
+								<div class="form-material">
+									<button class="btn btn-info btn-lg" ng-click="login()">ENTRA</button>
+								</div>
+							</div>
+						</div>
+					</form>	
+				</div>
+			</div>
+		</div>
+	</div>
+</div>

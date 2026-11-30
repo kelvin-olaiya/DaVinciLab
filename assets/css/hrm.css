@@ -1,0 +1,204 @@
+/*
+
+ Copyright (c) 2016 Kite Labs s.r.l. 
+ All rights reserved.
+
+ $Id$
+
+*/
+/* 
+    Created on : 17-nov-2016, 11.58.17
+    Author     : Riccardo Ghiglianovich <riccardo.ghiglianovich@kitelabs.it>
+*/
+
+input.ng-touched.ng-invalid:focus {
+	box-shadow:0 2px 0 #e67a7a !important;
+}
+.has-error > input, input.ng-touched.ng-invalid {
+	box-shadow:0 2px 0 rgba(226, 124, 124, 0.49) !important;
+}
+
+/*elimina gli spinner dai campi numerici */
+input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button {
+	-webkit-appearance: none;
+	margin: 0;
+}
+
+input[type=number] {
+		text-align: right;
+
+}
+/*per gestire i fieldset in readonly e presentarli normali, ovvero senza singrigirli*/
+.form-control[disabled], .form-control[readonly], fieldset[disabled] .form-control {
+	background-color:inherit;
+	opacity: 1;
+}
+.form-control[disabled], fieldset[disabled] .form-control {
+	cursor:default;
+	 box-shadow:none;
+	 border:0 !important;
+}
+
+select[disabled] {
+	-webkit-appearance: none !important;
+	-moz-appearance: none !important;
+	text-indent: 1px !important;
+	text-overflow: '' !important;
+}
+
+.klNumber {
+	text-align: right !important;
+}
+
+/*personalizzazioni dei blocchi */
+.kl-block-header {
+  background-color: #f9f9f9;
+}
+.form-material > label {
+  font-size: 12px;
+  font-weight: 300;
+  font-style: italic;
+}
+
+.nav-main .nav-main-heading {
+  font-weight: 300;
+}
+
+.table > thead > tr > th,
+.table > tbody > tr > th,
+.table > tfoot > tr > th {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.content {
+  margin: 0 auto;
+  padding: 10px 30px 1px;
+  max-width: 100%;
+  overflow-x: visible;
+}
+.content .items-push > div {
+  margin-bottom: 10px;
+}
+
+.mjs-nestedSortable-error {
+	background: #fbe3e4;
+	border-color: transparent;
+}
+.sortable li.mjs-nestedSortable-collapsed > ol {
+	display: none;
+}
+ol.wbs,.list-group-item > ol {
+	margin-top: 10px;
+}
+
+.mini-form {
+	margin: 0;	
+}
+.mini-form > .form-control {
+	padding: 0;
+	height: inherit;
+}
+
+.list-group-item {
+	position: relative;
+}
+
+.block.block-opt-fullscreen {
+    z-index: 1040;
+}
+
+.block-hover:hover {
+	background-color: #F9F9F9;
+	cursor: pointer;
+}
+
+.calendar table.month tr td .day-content {
+	border-radius: 0px;
+}
+
+.holidays {
+	background-color: rgba(255, 10, 10, 0.55);
+    color: white;
+    /*border-radius: 0px !important;*/
+}
+
+.disabledDays {
+	/*background-color: rgba(100, 100, 100, 0.55);*/
+	background-color: rgb(220, 220, 220);
+    color: white;
+    /*border-radius: 0px !important;*/
+}
+
+.orgEvents {
+	background-color: rgb(120, 240, 120);
+	/*background-color: rgba(10, 255, 10, 0.55);*/
+	color: white;
+	/*border-radius: 0px !important;*/
+}
+
+.weekend {
+	background-color: rgba(255, 10, 10, 0.25);
+	color: white;
+	/*border-radius: 0px !important;*/
+}
+
+.current {
+	outline: 2px solid #70b9eb;
+	outline-radius: 4px;
+}
+.current2 {
+	background-color: rgba(112, 185, 251, 0.25);	
+}
+
+textarea.note {
+	height: 120px;
+}
+
+.legend .type_color {
+	width: 20px;
+	height: 20px;
+	border-radius: 4px;
+	margin-right: 10px;
+	float: left;
+}
+
+.legend .legend-item {
+	padding: 10px;
+}
+
+.notifications-list {
+	list-style-type: none;
+}
+
+.notifications-list li {
+	border-bottom: 1px solid #EEE; 
+	margin-bottom: 10px;
+	padding-bottom: 5px
+}
+
+.notifications-list li .actions{
+	margin-top: 10px;	
+}
+
+.notifications-list li a{
+	padding: 8px 0px; 	
+}
+
+.font-s14 {
+	font-size: 14px;
+}
+
+.notification-read {
+	opacity: 0.66;
+}
+
+.square {
+	display: block;
+    width: 20px;
+    height: 20px;
+    float: left;
+    border-radius: 4px;
+    margin-right: 10px;
+}

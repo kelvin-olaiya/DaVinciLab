@@ -1,0 +1,124 @@
+<div class="content content-boxed">
+	<div class="bg-primary img-rounded overflow-hidden push" >
+		<div class="bg-black-op">
+			<div class="content">
+				<div class="block block-transparent block-themed text-center">
+					<div class="block-content">
+						<h1 class="h1 font-w700 text-white animated fadeInDown push-5">Lezioni regolari</h1>
+						<h3>Laboratorio: {{currentLab}}</h3>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class="container-fluid">
+	<div class="block">
+		<div class="block-header">
+			<ul class="block-options">
+				<li>
+					<!-- <button class="btn btn-xs btn-success" ng-click="newLezione()">Aggiungi <i class="fa fa-plus"></i></button> -->
+				<li>
+			</ul>
+			<h3 class="block-title">Lezioni regolari</h3>
+		</div>
+		<div class="block-content">
+			<div class="row">
+				<div class="col-sm-3">
+					<h4>Laboratorio:</h4><br>
+					<ul class="nav nav-pills nav-stacked">
+  						<li ng-click="changeLab(lab.IdLaboratorio)" ng-repeat="lab in laboratori track by $index" ng-class="{'active':currentLabId == lab.IdLaboratorio}"><a>{{lab.laboratorio}}</a></li>
+					</ul>
+				</div>
+				<div class="col-sm-9">
+					<div class="table-responsive" style="height: 500px; overflow: scroll">
+						<table class="table table-hover">
+							<thead>
+								<th>Ora</th>
+								<th ng-repeat="g in giorni">{{g.giorno}}</th>
+							</thead>
+							<tbody>
+								<tr ng-repeat="o in ore">
+									<td>{{o}}</td>
+									<td ng-repeat="g in giorni" class="text-center">
+										<div ng-show="lezioniRegolari[g.num][o]">
+											<h3 class="text-info">{{lezioniRegolari[g.num][o].classe}}</h3>
+									 		<strong>{{lezioniRegolari[g.num][o].docente}}</strong>
+											<div class="text-center">
+												<button class="btn btn-sm btn-primary" ng-click="editLezione(lezioniRegolari[g.num][o])"><i class="fa fa-edit"></i></button>
+												<button class="btn btn-sm btn-danger" ng-click="deleteLezione(lezioniRegolari[g.num][o].IdLezioneRegolare)"><i class="fa fa-trash"></i></button>
+											</div>
+										</div>
+										<div ng-show="!lezioniRegolari[g.num][o]">
+											<button class="btn btn-sm btn"ng-click="newLezione(g.num, o)"><i class="fa fa-plus"></i></button>
+										</div>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class="modal fade ng-scope" id="lezioneRegolare" tabindex="-1" role="dialog" aria-hidden="true">
+	<div class="modal-sm modal-dialog modal-dialog-middle">
+		<div class="modal-content">
+			<div class="block block-themed block-transparent">
+				<div class="block-header bg-primary-dark">
+					<ul class="block-options">
+						<li>
+							<button ng-click="closeModal()" type="button"><i class="si si-close"></i></button>
+						</li>
+					</ul>
+					<h3 class="block-title">Nuova Lezione</h3>
+				</div>
+				<div class="block-content">
+					<form class="js-validation-register form-horizontal push-50-t push-50 ng-pristine">					
+						<div class="form-group">
+							<div class="col-xs-12">
+								<div class="form-material form-material-info">
+									<label for="docente">Docente: </label>
+									<select type="dropdown" class="form-control" ng-model="lezione.idDocente" id="docente">
+										<option value="" selected="true">Seleziona</option>
+										<option ng-repeat="doc in docenti track by $index" value="{{doc.IdDocente}}">{{doc.docente}}</option>
+									</select>
+								</div>
+							</div>
+						</div>
+						
+						<div class="form-group">
+							<div class="col-xs-12">
+								<div class="form-material form-material-info">
+									<label for="classe">Classe: </label>
+									<select type="dropdown" class="form-control" ng-model="lezione.idClasse" id="classe">
+										<option value="" selected="true">Seleziona</option>
+										<option ng-repeat="classe in classi track by $index" value="{{classe.IdClasse}}">{{classe.classe}}</option>
+									</select>
+								</div>
+							</div>
+						</div>
+					
+						<div class="form-group">
+							<button ng-click="submitNewLezione()" ng-show="!lezione.edit" ng-disabled="!(lezione.idDocente > 0 && lezione.idClasse > 0)" class="btn btn-sm btn-rounded btn-success"><i class="fa fa-save"></i> Salva</button>
+							<button ng-click="submitEditLezione()" ng-show="lezione.edit" ng-disabled="!(lezione.idDocente > 0 && lezione.idClasse > 0)" class="btn btn-sm btn-rounded btn-primary"><i class="fa fa-save"></i> Salva</button>
+
+							<button class="btn btn-sm btn-rounded btn-danger" ng-click="closeModal()"><i class="fa fa-remove"></i> Annulla</button>
+						</div>
+					</form>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+
+
+	
+	
+
+
+

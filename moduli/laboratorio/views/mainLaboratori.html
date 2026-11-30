@@ -1,0 +1,30 @@
+<div class="jumbotron text-center">
+	<h1>Laboratori</h1>
+</div>
+<div class="container-fluid">
+	<div class="row">
+		<div class="col-md-12">
+			<!--<div class="block">
+				<div class="block-header">
+					<h3 class="block-title">Laboratori</h3>
+				</div>
+				<div class="block-content">-->
+					<!--<div class="list-group">
+						<a href="#/labs/{{lab.IdLab}}" class="list-group-item" ng-repeat="lab in laboratori track by $index"><h4>{{lab.laboratorio}}</h4></a>
+					</div>-->
+					<h3>Scegli il laboratorio che ti interessa</h3>
+					<hr>
+
+					<div class="row">
+						<div class="col-lg-3 col-md-4 col-sm-6" ng-repeat="lab in laboratori track by $index">
+							<a style="margin-bottom: 20px; font-size: 20px;" href="#/labs/{{lab.IdLaboratorio}}" class="btn btn-rounded btn-info btn-sm btn-block" role="button">{{lab.laboratorio}}</a>
+						</div>
+					</div>
+				<!--</div>
+			</div>-->
+		</div>
+		
+	</div>
+	
+</div>
+

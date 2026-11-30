@@ -1,0 +1,41 @@
+Array
+(
+    [update_id] => 999597243
+    [message] => Array
+        (
+            [message_id] => 439
+            [from] => Array
+                (
+                    [id] => 103788282
+                    [is_bot] => 
+                    [first_name] => Kelvin
+                    [last_name] => K
+                    [username] => keldollaro1
+                    [language_code] => it
+                )
+
+            [chat] => Array
+                (
+                    [id] => 103788282
+                    [first_name] => Kelvin
+                    [last_name] => K
+                    [username] => keldollaro1
+                    [type] => private
+                )
+
+            [date] => 1537724842
+            [text] => /notifiche
+            [entities] => Array
+                (
+                    [0] => Array
+                        (
+                            [offset] => 0
+                            [length] => 10
+                            [type] => bot_command
+                        )
+
+                )
+
+        )
+
+)
